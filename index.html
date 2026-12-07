@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мій адвокат — Панель Super Admin</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- LOGIN VIEW -->
+    <div id="auth-view" class="auth-wrapper">
+      <div class="auth-card">
+        <h1>Мій адвокат — Super Admin</h1>
+        <p class="subtitle">
+          Керування робочими просторами адвокатів та запрошеннями.
+        </p>
+
+        <div id="auth-error" class="alert alert-error hidden"></div>
+
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Email суперадміна</label>
+            <input
+              id="login-email"
+              class="input"
+              type="email"
+              required
+              placeholder="admin@mylawyer.local"
+            />
+          </div>
+          <div class="field">
+            <label for="login-password">Пароль</label>
+            <input
+              id="login-password"
+              class="input"
+              type="password"
+              required
+              placeholder="••••••••"
+            />
+          </div>
+          <button
+            id="login-submit"
+            type="submit"
+            class="btn btn-primary"
+            style="width: 100%"
+          >
+            Увійти до адмін-панелі
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MAIN ADMIN SHELL -->
+    <div id="app-view" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <span>Мій адвокат</span>
+          <span class="brand-badge">Super Admin</span>
+        </div>
+        <div class="topbar-right">
+          <span id="admin-email-label"></span>
+          <button id="refresh-btn" class="btn btn-secondary btn-sm">
+            Оновити
+          </button>
+          <button id="logout-btn" class="btn btn-danger btn-sm">Вийти</button>
+        </div>
+      </header>
+
+      <main class="container">
+        <section class="stats-grid" id="stats-grid"></section>
+
+        <div class="toolbar">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab="workspaces">
+              Воркспейси
+            </button>
+            <button class="tab-btn" data-tab="users">
+              Користувачі та статуси
+            </button>
+          </div>
+          <button id="open-create-ws-btn" class="btn btn-primary">
+            + Створити воркспейс
+          </button>
+        </div>
+
+        <!-- WORKSPACES TAB -->
+        <section id="tab-workspaces">
+          <div id="workspaces-list" class="workspace-list"></div>
+        </section>
+
+        <!-- USERS TAB -->
+        <section id="tab-users" class="hidden">
+          <div class="filters">
+            <input
+              id="user-search"
+              class="input"
+              type="text"
+              placeholder="Пошук за email або ім'ям..."
+            />
+            <select id="user-role-filter" class="select">
+              <option value="all">Усі ролі</option>
+              <option value="lawyer">Адвокати</option>
+              <option value="client">Клієнти</option>
+              <option value="super_admin">Super Admin</option>
+            </select>
+            <select id="user-status-filter" class="select">
+              <option value="all">Усі статуси</option>
+              <option value="pending">Очікує (Pending)</option>
+              <option value="approved">Підтверджено (Approved)</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Користувач</th>
+                  <th>Роль</th>
+                  <th>Воркспейс</th>
+                  <th>Статус інвайту</th>
+                  <th>Активність</th>
+                  <th style="text-align: right">Дії</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- CREATE WORKSPACE MODAL -->
+    <div id="create-ws-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2>Створити воркспейс</h2>
+        <div id="create-ws-error" class="alert alert-error hidden"></div>
+        <form id="create-ws-form">
+          <div class="field">
+            <label for="ws-title">Назва воркспейсу</label>
+            <input
+              id="ws-title"
+              class="input"
+              type="text"
+              required
+              placeholder="Адвокатський кабінет Іваненка"
+            />
+          </div>
+          <div class="field">
+            <label>Адвокати (на кожен email надійде OTP-запрошення)</label>
+            <div id="lawyers-inputs"></div>
+            <button
+              type="button"
+              id="add-lawyer-row-btn"
+              class="btn btn-secondary btn-sm"
+              style="margin-top: 6px"
+            >
+              + Додати ще адвоката
+            </button>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="cancel-create-ws"
+              class="btn btn-secondary"
+            >
+              Скасувати
+            </button>
+            <button
+              type="submit"
+              id="submit-create-ws"
+              class="btn btn-primary"
+            >
+              Створити та надіслати OTP
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ADD LAWYER TO EXISTING WORKSPACE MODAL -->
+    <div id="add-lawyer-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2 id="add-lawyer-modal-title">Додати адвоката до воркспейсу</h2>
+        <div id="add-lawyer-error" class="alert alert-error hidden"></div>
+        <form id="add-lawyer-form">
+          <input type="hidden" id="add-lawyer-ws-id" />
+          <div class="field">
+            <label for="add-lawyer-email">Email адвоката</label>
+            <input
+              id="add-lawyer-email"
+              class="input"
+              type="email"
+              required
+              placeholder="lawyer@example.com"
+            />
+          </div>
+          <div class="field">
+            <label for="add-lawyer-name">ПІБ адвоката (необов'язково)</label>
+            <input
+              id="add-lawyer-name"
+              class="input"
+              type="text"
+              placeholder="Іваненко Петро"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="cancel-add-lawyer"
+              class="btn btn-secondary"
+            >
+              Скасувати
+            </button>
+            <button
+              type="submit"
+              id="submit-add-lawyer"
+              class="btn btn-primary"
+            >
+              Додати та надіслати OTP
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- EDIT USER (NAME & EMAIL) MODAL -->
+    <div id="edit-user-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2>Редагування користувача</h2>
+        <div id="edit-user-error" class="alert alert-error hidden"></div>
+        <form id="edit-user-form">
+          <input type="hidden" id="edit-user-id" />
+          <div class="field">
+            <label for="edit-user-name">Ім'я користувача (ПІБ)</label>
+            <input
+              id="edit-user-name"
+              class="input"
+              type="text"
+              required
+              placeholder="Іваненко Петро"
+            />
+          </div>
+          <div class="field">
+            <label for="edit-user-email">Email</label>
+            <input
+              id="edit-user-email"
+              class="input"
+              type="email"
+              required
+              placeholder="user@example.com"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="cancel-edit-user"
+              class="btn btn-secondary"
+            >
+              Скасувати
+            </button>
+            <button
+              type="submit"
+              id="submit-edit-user"
+              class="btn btn-primary"
+            >
+              Зберегти зміни
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- GENERIC CONFIRMATION MODAL (Delete Workspace / Delete User / Reset Link) -->
+    <div id="confirm-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2 id="confirm-modal-title">Підтвердження дії</h2>
+        <p id="confirm-modal-body" style="font-size: 13px; margin: 0 0 14px"></p>
+        <div id="confirm-modal-link-box" class="hidden" style="margin-bottom: 14px">
+          <label style="display:block;font-size:12px;font-weight:500;margin-bottom:6px">Одноразове посилання для відновлення пароля:</label>
+          <input id="confirm-modal-link-input" class="input" type="text" readonly />
+        </div>
+        <div id="confirm-modal-error" class="alert alert-error hidden"></div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            id="confirm-modal-cancel"
+            class="btn btn-secondary"
+          >
+            Скасувати
+          </button>
+          <button
+            type="button"
+            id="confirm-modal-ok"
+            class="btn btn-danger"
+          >
+            Підтвердити
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
