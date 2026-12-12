@@ -1,25 +1,59 @@
+/* ==========================================================================
+   Мій адвокат — Панель адміністратора (Material Design 3)
+   ========================================================================== */
+
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #f4f4f5;
-  --surface: #ffffff;
-  --muted-bg: #f0f0f2;
-  --border: #d6d6da;
-  --border-strong: #c4c4ca;
-  --text: #09090b;
-  --text-secondary: #18181b;
-  --muted: #52525b;
-  --primary: #18181b;
-  --primary-hover: #27272a;
-  --primary-fg: #fafafa;
-  --destructive: #dc2626;
-  --destructive-bg: #fef2f2;
-  --destructive-border: #fbb4b4;
-  --radius: 8px;
-  --radius-lg: 12px;
-  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.06), 0 1px 1px rgba(9, 9, 11, 0.04);
-  --shadow-card: 0 1px 3px rgba(9, 9, 11, 0.07), 0 1px 2px -1px rgba(9, 9, 11, 0.05);
-  --shadow-btn: 0 1px 2px rgba(9, 9, 11, 0.07), 0 1px 1px rgba(9, 9, 11, 0.04);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+  /* M3 Tonal Surface & Primary Palette */
+  --md-primary: #1a56db;
+  --md-primary-hover: #1546b5;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #e3ecff;
+  --md-on-primary-container: #0e2d72;
+
+  --md-secondary-container: #e8eef6;
+  --md-on-secondary-container: #1f2937;
+
+  --md-surface: #ffffff;
+  --md-surface-dim: #f2f5fa;
+  --md-surface-container: #f8fafd;
+  --md-surface-container-high: #edf1f7;
+
+  --md-outline: #c6cedb;
+  --md-outline-variant: #dae0ea;
+
+  --md-on-surface: #111827;
+  --md-on-surface-secondary: #1f2937;
+  --md-on-surface-variant: #4b5563;
+
+  /* Semantic Status Colors */
+  --md-success: #166534;
+  --md-success-container: #e6f6ec;
+  --md-success-outline: #b7e4c7;
+
+  --md-warning: #92400e;
+  --md-warning-container: #fef3dc;
+  --md-warning-outline: #f5d597;
+
+  --md-error: #c62828;
+  --md-error-container: #fdecec;
+  --md-error-outline: #f3b7b5;
+
+  --md-purple: #5b21b6;
+  --md-purple-container: #efe9fe;
+  --md-purple-outline: #d4c4fb;
+
+  /* M3 Shape Scale */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* M3 Elevation Levels */
+  --elev-1: 0 1px 2px rgba(15, 23, 42, 0.08), 0 1px 3px 1px rgba(15, 23, 42, 0.05);
+  --elev-2: 0 2px 6px 2px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.08);
+  --elev-3: 0 10px 28px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.08);
 }
 
 * {
@@ -28,9 +62,9 @@
 
 body {
   margin: 0;
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg-subtle);
-  color: var(--text);
+  font-family: "Roboto", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--md-surface-dim);
+  color: var(--md-on-surface);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -39,43 +73,63 @@ body {
   display: none !important;
 }
 
-/* Auth Card */
+/* ==========================================================================
+   Auth & Password Reset Card
+   ========================================================================== */
+
 .auth-wrapper {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: var(--bg-subtle);
+  background: radial-gradient(circle at top left, #e8f0fe 0%, var(--md-surface-dim) 48%, #edf2f9 100%);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 400px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-card);
+  max-width: 420px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 32px;
+  box-shadow: var(--elev-2);
+}
+
+.auth-brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
 }
 
 .auth-card h1 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: 22px;
   font-weight: 600;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  color: var(--md-on-surface);
 }
 
 .auth-card p.subtitle {
-  margin: 0 0 22px;
-  color: var(--muted);
-  font-size: 13px;
+  margin: 0 0 24px;
+  color: var(--md-on-surface-variant);
+  font-size: 14px;
 }
 
-/* Topbar */
+/* ==========================================================================
+   Top App Bar (M3 Surface Bar)
+   ========================================================================== */
+
 .topbar {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--md-outline-variant);
   padding: 12px 28px;
   display: flex;
   align-items: center;
@@ -84,6 +138,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 20;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .brand {
@@ -91,18 +146,38 @@ body {
   align-items: center;
   gap: 10px;
   font-weight: 600;
-  font-size: 15px;
-  letter-spacing: -0.02em;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+  color: var(--md-on-surface);
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(26, 86, 219, 0.28);
+  flex-shrink: 0;
 }
 
 .brand-badge {
-  background: var(--muted-bg);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border: 1px solid rgba(26, 86, 219, 0.18);
   font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
   font-weight: 500;
+}
+
+.brand-badge-system {
+  background: var(--md-purple-container);
+  color: var(--md-purple);
+  border-color: var(--md-purple-outline);
 }
 
 .topbar-right {
@@ -110,104 +185,195 @@ body {
   align-items: center;
   gap: 10px;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
+}
+
+.admin-email-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .container {
-  max-width: 1120px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 28px 24px 48px;
+  padding: 28px 24px 56px;
 }
 
-/* Stats */
+/* ==========================================================================
+   KPI Stats Grid
+   ========================================================================== */
+
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
 }
 
 .stat-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
   border-radius: var(--radius-lg);
-  padding: 18px 20px;
-  box-shadow: var(--shadow-card);
+  padding: 20px;
+  box-shadow: var(--elev-1);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: var(--elev-2);
 }
 
 .stat-label {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
 }
 
 .stat-value {
-  font-size: 26px;
+  font-size: 28px;
   font-weight: 600;
   letter-spacing: -0.03em;
   margin-top: 6px;
-  color: var(--text);
+  line-height: 1.15;
+  color: var(--md-on-surface);
 }
 
-/* Tabs & Toolbar */
+.stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon-primary {
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+}
+
+.stat-icon-success {
+  background: var(--md-success-container);
+  color: var(--md-success);
+}
+
+.stat-icon-warning {
+  background: var(--md-warning-container);
+  color: var(--md-warning);
+}
+
+.stat-icon-neutral {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+/* ==========================================================================
+   Toolbar & Segmented Tabs
+   ========================================================================== */
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .tabs {
   display: inline-flex;
-  background: var(--muted-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 3px;
-  gap: 2px;
+  background: var(--md-surface-container-high);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  gap: 4px;
 }
 
 .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   background: transparent;
   border: none;
-  color: var(--muted);
-  padding: 6px 14px;
-  border-radius: 6px;
-  font-size: 13px;
+  color: var(--md-on-surface-variant);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.15s, background 0.15s, box-shadow 0.15s;
 }
 
 .tab-btn:hover {
-  color: var(--text);
+  color: var(--md-on-surface);
 }
 
 .tab-btn.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-btn);
+  background: var(--md-surface);
+  color: var(--md-primary);
+  box-shadow: var(--elev-1);
 }
 
-/* Buttons */
+.tab-count {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--md-surface-container-high);
+  color: var(--md-on-surface-variant);
+}
+
+.tab-btn.active .tab-count {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+/* ==========================================================================
+   Material Design 3 Buttons
+   ========================================================================== */
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border-radius: var(--radius);
-  padding: 8px 14px;
-  font-size: 13px;
+  gap: 7px;
+  border-radius: var(--radius-pill);
+  padding: 9px 18px;
+  font-size: 13.5px;
   font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s, box-shadow 0.15s;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s,
+    box-shadow 0.15s, transform 0.1s;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
 
 .btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--md-primary);
 }
 
 .btn:disabled {
@@ -216,142 +382,260 @@ body {
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: var(--primary-fg);
-  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.14), 0 1px 1px rgba(9, 9, 11, 0.08);
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+  box-shadow: 0 1px 3px rgba(26, 86, 219, 0.32), 0 1px 2px rgba(15, 23, 42, 0.1);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: var(--md-primary-hover);
+  box-shadow: 0 3px 8px rgba(26, 86, 219, 0.34), 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+
+.btn-tonal {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  border-color: rgba(26, 86, 219, 0.14);
+}
+
+.btn-tonal:hover:not(:disabled) {
+  background: #d4e2ff;
+  box-shadow: var(--elev-1);
 }
 
 .btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-  box-shadow: var(--shadow-btn);
+  background: var(--md-surface);
+  color: var(--md-on-surface-secondary);
+  border-color: var(--md-outline);
+  box-shadow: var(--elev-1);
 }
 
 .btn-secondary:hover:not(:disabled) {
-  background: var(--muted-bg);
+  background: var(--md-surface-container-high);
+  border-color: #b4bece;
 }
 
 .btn-danger {
-  background: var(--surface);
-  color: var(--destructive);
-  border-color: var(--border);
-  box-shadow: var(--shadow-btn);
+  background: var(--md-surface);
+  color: var(--md-error);
+  border-color: var(--md-error-outline);
+  box-shadow: var(--elev-1);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: var(--destructive-bg);
-  border-color: var(--destructive-border);
+  background: var(--md-error-container);
+  border-color: #ea9895;
+}
+
+.btn-danger-filled {
+  background: var(--md-error);
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(198, 40, 40, 0.3);
+}
+
+.btn-danger-filled:hover:not(:disabled) {
+  background: #ad1f1f;
 }
 
 .btn-success {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border-strong);
-  box-shadow: var(--shadow-btn);
+  background: var(--md-success-container);
+  color: var(--md-success);
+  border-color: var(--md-success-outline);
+  box-shadow: var(--elev-1);
 }
 
 .btn-success:hover:not(:disabled) {
-  background: var(--muted-bg);
+  background: #d6f0df;
 }
 
 .btn-sm {
-  padding: 5px 10px;
-  font-size: 12px;
-  border-radius: 6px;
+  padding: 6px 13px;
+  font-size: 12.5px;
 }
 
-/* Inputs */
+/* ==========================================================================
+   Material Outlined Inputs & Selects
+   ========================================================================== */
+
 .field {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .field label {
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--md-on-surface-secondary);
   margin-bottom: 6px;
 }
 
 .input,
 .select {
   width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  color: var(--text);
-  padding: 8px 12px;
-  font-size: 13px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline);
+  border-radius: var(--radius-md);
+  color: var(--md-on-surface);
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.input:hover:not(:focus),
+.select:hover:not(:focus) {
+  border-color: #9ca7b8;
 }
 
 .input::placeholder {
-  color: var(--muted);
+  color: #7b8494;
 }
 
 .input:focus,
 .select:focus {
   outline: none;
-  border-color: var(--primary);
-  box-shadow: 0 0 0 1px var(--primary);
+  border-color: var(--md-primary);
+  box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.16);
 }
 
-/* Badges (minimal shadcn pills) */
+/* Search input with leading icon */
+.search-input-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  max-width: 340px;
+}
+
+.search-input-wrap svg {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--md-on-surface-variant);
+  pointer-events: none;
+}
+
+.search-input-wrap .input {
+  padding-left: 38px;
+}
+
+/* ==========================================================================
+   M3 Chips / Badges
+   ========================================================================== */
+
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 11px;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
   font-weight: 500;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-secondary);
+  border: 1px solid var(--md-outline-variant);
+  background: var(--md-surface-container);
+  color: var(--md-on-surface-secondary);
+  white-space: nowrap;
 }
 
 .badge-approved,
 .badge-active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: var(--primary-fg);
+  background: var(--md-success-container);
+  border-color: var(--md-success-outline);
+  color: var(--md-success);
 }
 
 .badge-pending {
-  background: var(--muted-bg);
-  border-color: var(--border-strong);
-  color: var(--text);
+  background: var(--md-warning-container);
+  border-color: var(--md-warning-outline);
+  color: var(--md-warning);
 }
 
 .badge-suspended,
 .badge-inactive {
-  background: var(--destructive-bg);
-  border-color: var(--destructive-border);
-  color: var(--destructive);
+  background: var(--md-error-container);
+  border-color: var(--md-error-outline);
+  color: var(--md-error);
 }
 
 .badge-role {
-  background: var(--muted-bg);
-  border-color: var(--border);
-  color: var(--text-secondary);
+  background: var(--md-secondary-container);
+  border-color: var(--md-outline-variant);
+  color: var(--md-on-secondary-container);
 }
 
-/* Workspace Cards */
+.badge-role-lawyer {
+  background: var(--md-primary-container);
+  border-color: rgba(26, 86, 219, 0.22);
+  color: var(--md-on-primary-container);
+}
+
+.badge-role-admin {
+  background: var(--md-purple-container);
+  border-color: var(--md-purple-outline);
+  color: var(--md-purple);
+}
+
+.badge-role-unassigned {
+  background: var(--md-surface-container-high);
+  border-color: var(--md-outline-variant);
+  color: var(--md-on-surface-variant);
+}
+
+/* ==========================================================================
+   Avatars
+   ========================================================================== */
+
+.avatar-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.avatar-circle-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 11.5px;
+}
+
+.avatar-circle-neutral {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.avatar-circle-admin {
+  background: var(--md-purple-container);
+  color: var(--md-purple);
+}
+
+/* ==========================================================================
+   Workspace Cards
+   ========================================================================== */
+
 .workspace-list {
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 
 .workspace-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
   border-radius: var(--radius-lg);
-  padding: 20px;
-  box-shadow: var(--shadow-card);
+  padding: 22px;
+  box-shadow: var(--elev-1);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.workspace-card:hover {
+  box-shadow: var(--elev-2);
+  border-color: var(--md-outline);
 }
 
 .workspace-header {
@@ -360,26 +644,56 @@ body {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.workspace-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.workspace-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--md-primary-container);
+  color: var(--md-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
 }
 
 .workspace-title {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.015em;
+  color: var(--md-on-surface);
 }
 
 .workspace-meta {
-  font-size: 12px;
-  color: var(--muted);
-  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--md-on-surface-variant);
+  margin-top: 4px;
+}
+
+.workspace-meta-dot {
+  color: var(--md-outline);
 }
 
 .workspace-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -395,76 +709,114 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--md-surface-container);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-md);
   padding: 10px 14px;
-  font-size: 13px;
+  font-size: 13.5px;
+}
+
+.member-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
 .muted-text {
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
 }
 
-/* Table */
+/* ==========================================================================
+   Filters Bar & Material Data Table
+   ========================================================================== */
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 16px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 12px 14px;
+  box-shadow: var(--elev-1);
+}
+
+.filters .select {
+  width: auto;
+  min-width: 185px;
+}
+
 .table-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
   border-radius: var(--radius-lg);
   overflow-x: auto;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--elev-1);
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 th,
 td {
-  padding: 12px 16px;
+  padding: 14px 16px;
   text-align: left;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--md-outline-variant);
 }
 
 th {
-  color: var(--muted);
+  color: var(--md-on-surface-variant);
   font-size: 12px;
-  font-weight: 500;
-  background: var(--bg-subtle);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--md-surface-container);
+}
+
+tbody tr {
+  transition: background 0.12s ease;
 }
 
 tbody tr:hover {
-  background: var(--bg-subtle);
+  background: var(--md-surface-container);
 }
 
 tr:last-child td {
   border-bottom: none;
 }
 
-/* Filters */
-.filters {
+.user-cell {
   display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-bottom: 14px;
+  align-items: center;
+  gap: 12px;
 }
 
-.filters .input {
-  max-width: 280px;
+/* ==========================================================================
+   M3 Dialogs / Modals
+   ========================================================================== */
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
-.filters .select {
-  max-width: 190px;
-}
-
-/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(9, 9, 11, 0.45);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(3px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -477,18 +829,95 @@ tr:last-child td {
   max-width: 500px;
   max-height: 90vh;
   overflow-y: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  box-shadow: var(--shadow-md);
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: var(--elev-3);
+  animation: modalFadeIn 0.16s ease-out;
+}
+
+.modal-lg {
+  max-width: 640px;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .modal h2 {
   margin: 0 0 16px;
-  font-size: 17px;
+  font-size: 19px;
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: var(--md-on-surface);
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+.modal-section {
+  border-top: 1px solid var(--md-outline-variant);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+
+.modal-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.modal-section-title {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--md-on-surface);
+}
+
+.modal-section-header .modal-section-title {
+  margin-bottom: 0;
+}
+
+.inline-form-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.member-list-scroll {
+  display: grid;
+  gap: 8px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.mode-tabs {
+  display: inline-flex;
+  background: var(--md-surface-container-high);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-pill);
+  padding: 3px;
+  gap: 3px;
+}
+
+.mode-tabs .tab-btn {
+  padding: 6px 14px;
+  font-size: 12.5px;
+}
+
+.add-member-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .lawyer-row-input {
@@ -501,46 +930,64 @@ tr:last-child td {
 .modal-footer {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 10px;
+  margin-top: 22px;
 }
 
-/* Alerts & Toast */
+/* ==========================================================================
+   Alerts & M3 Snackbar Toast
+   ========================================================================== */
+
 .alert {
-  padding: 10px 12px;
-  border-radius: var(--radius);
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
   font-size: 13px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .alert-error {
-  background: var(--destructive-bg);
-  border: 1px solid var(--destructive-border);
-  color: var(--destructive);
+  background: var(--md-error-container);
+  border: 1px solid var(--md-error-outline);
+  color: var(--md-error);
 }
 
 .alert-success {
-  background: var(--muted-bg);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: var(--md-success-container);
+  border: 1px solid var(--md-success-outline);
+  color: var(--md-success);
+}
+
+@keyframes snackbarIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
-  background: var(--primary);
-  color: var(--primary-fg);
-  padding: 10px 16px;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-md);
+  background: #1f2937;
+  color: #f9fafb;
+  padding: 12px 18px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--elev-3);
   z-index: 100;
-  max-width: 380px;
-  font-size: 13px;
+  max-width: 400px;
+  font-size: 13.5px;
   font-weight: 500;
+  animation: snackbarIn 0.18s ease-out;
 }
 
-/* Three-dots action dropdown menu */
+/* ==========================================================================
+   M3 Icon Button & Menu
+   ========================================================================== */
+
 .action-menu-wrap {
   position: relative;
   display: inline-flex;
@@ -551,36 +998,36 @@ tr:last-child td {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: var(--shadow-btn);
+  border-radius: 50%;
+  border: 1px solid var(--md-outline);
+  background: var(--md-surface);
+  color: var(--md-on-surface-secondary);
+  box-shadow: var(--elev-1);
   cursor: pointer;
   transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
 .icon-dots-btn:hover {
-  background: var(--muted-bg);
-  border-color: var(--border-strong);
+  background: var(--md-surface-container-high);
+  border-color: #aeb8c9;
 }
 
 .icon-dots-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--primary);
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--md-primary);
 }
 
 .dropdown-menu {
   position: fixed;
-  min-width: 196px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 4px;
-  box-shadow: var(--shadow-md);
+  min-width: 220px;
+  background: var(--md-surface);
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--radius-md);
+  padding: 6px;
+  box-shadow: var(--elev-3);
   z-index: 80;
   display: flex;
   flex-direction: column;
@@ -591,21 +1038,22 @@ tr:last-child td {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
+  gap: 10px;
+  padding: 9px 12px;
   border: none;
-  border-radius: 5px;
+  border-radius: var(--radius-xs);
   background: transparent;
-  color: var(--text);
-  font-size: 13px;
+  color: var(--md-on-surface);
+  font-size: 13.5px;
   font-weight: 500;
+  font-family: inherit;
   text-align: left;
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
 }
 
 .dropdown-item:hover:not(:disabled) {
-  background: var(--bg-subtle);
+  background: var(--md-surface-container-high);
 }
 
 .dropdown-item:disabled {
@@ -614,20 +1062,23 @@ tr:last-child td {
 }
 
 .dropdown-item-danger {
-  color: var(--destructive);
+  color: var(--md-error);
 }
 
 .dropdown-item-danger:hover:not(:disabled) {
-  background: var(--destructive-bg);
+  background: var(--md-error-container);
 }
 
 .dropdown-divider {
   height: 1px;
-  background: var(--border);
-  margin: 3px 4px;
+  background: var(--md-outline-variant);
+  margin: 4px 6px;
 }
 
-/* Password input with visibility toggle */
+/* ==========================================================================
+   Password Input with Visibility Toggle
+   ========================================================================== */
+
 .password-input-wrap {
   position: relative;
   display: flex;
@@ -635,7 +1086,7 @@ tr:last-child td {
 }
 
 .password-input-wrap .input {
-  padding-right: 84px;
+  padding-right: 92px;
 }
 
 .password-toggle-btn {
@@ -643,15 +1094,54 @@ tr:last-child td {
   right: 8px;
   background: transparent;
   border: none;
-  color: var(--muted);
-  font-size: 12px;
+  color: var(--md-primary);
+  font-size: 12.5px;
   font-weight: 500;
+  font-family: inherit;
   cursor: pointer;
-  padding: 4px 6px;
-  border-radius: 4px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  transition: background 0.15s;
 }
 
 .password-toggle-btn:hover {
-  color: var(--text);
-  background: var(--muted-bg);
+  background: var(--md-primary-container);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 720px) {
+  .topbar {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .admin-email-chip {
+    display: none;
+  }
+
+  .container {
+    padding: 20px 16px 40px;
+  }
+
+  .filters .select {
+    flex: 1 1 160px;
+  }
+}
+
+@media (max-width: 560px) {
+  .add-member-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inline-form-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lawyer-row-input {
+    grid-template-columns: 1fr;
+  }
 }

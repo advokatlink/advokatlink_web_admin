@@ -3,28 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Мій адвокат — Панель Super Admin</title>
+    <title>Мій адвокат — Панель адміністратора</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <!-- LOGIN VIEW -->
     <div id="auth-view" class="auth-wrapper">
       <div class="auth-card">
-        <h1>Мій адвокат — Super Admin</h1>
+        <div class="auth-brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18" />
+            <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+            <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+            <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+            <path d="M7 21h10" />
+          </svg>
+        </div>
+        <h1>Мій адвокат</h1>
         <p class="subtitle">
-          Керування робочими просторами адвокатів та запрошеннями.
+          Панель адміністратора для керування робочими просторами адвокатів, користувачами та запрошеннями.
         </p>
 
         <div id="auth-error" class="alert alert-error hidden"></div>
 
         <form id="login-form">
           <div class="field">
-            <label for="login-email">Email суперадміна</label>
+            <label for="login-email">Email адміністратора</label>
             <input
               id="login-email"
               class="input"
               type="email"
               required
+              autocomplete="email"
               placeholder="admin@mylawyer.local"
             />
           </div>
@@ -35,6 +51,7 @@
               class="input"
               type="password"
               required
+              autocomplete="current-password"
               placeholder="••••••••"
             />
           </div>
@@ -42,7 +59,7 @@
             id="login-submit"
             type="submit"
             class="btn btn-primary"
-            style="width: 100%"
+            style="width: 100%; margin-top: 4px"
           >
             Увійти до адмін-панелі
           </button>
@@ -54,12 +71,25 @@
     <div id="app-view" class="hidden">
       <header class="topbar">
         <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18" />
+              <path d="m19 8 3 8a5 5 0 0 1-6 0zV7" />
+              <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1" />
+              <path d="m5 8 3 8a5 5 0 0 1-6 0zV7" />
+              <path d="M7 21h10" />
+            </svg>
+          </span>
           <span>Мій адвокат</span>
-          <span class="brand-badge">Super Admin</span>
+          <span id="admin-role-badge" class="brand-badge">Адміністратор</span>
         </div>
         <div class="topbar-right">
-          <span id="admin-email-label"></span>
+          <span id="admin-email-label" class="admin-email-chip"></span>
           <button id="refresh-btn" class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" />
+              <path d="M21 3v5h-5" />
+            </svg>
             Оновити
           </button>
           <button id="logout-btn" class="btn btn-danger btn-sm">Вийти</button>
@@ -72,15 +102,32 @@
         <div class="toolbar">
           <div class="tabs">
             <button class="tab-btn active" data-tab="workspaces">
-              Воркспейси
+              <span>Робочі простори</span>
+              <span id="tab-count-workspaces" class="tab-count">0</span>
             </button>
             <button class="tab-btn" data-tab="users">
-              Користувачі та статуси
+              <span>Користувачі та статуси</span>
+              <span id="tab-count-users" class="tab-count">0</span>
             </button>
           </div>
-          <button id="open-create-ws-btn" class="btn btn-primary">
-            + Створити воркспейс
-          </button>
+          <div class="toolbar-actions">
+            <button id="open-create-user-btn" class="btn btn-tonal">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <line x1="19" y1="8" x2="19" y2="14" />
+                <line x1="22" y1="11" x2="16" y2="11" />
+              </svg>
+              Додати користувача
+            </button>
+            <button id="open-create-ws-btn" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <line x1="5" y1="12" x2="19" y2="12" />
+              </svg>
+              Створити робочий простір
+            </button>
+          </div>
         </div>
 
         <!-- WORKSPACES TAB -->
@@ -91,17 +138,24 @@
         <!-- USERS TAB -->
         <section id="tab-users" class="hidden">
           <div class="filters">
-            <input
-              id="user-search"
-              class="input"
-              type="text"
-              placeholder="Пошук за email або ім'ям..."
-            />
+            <div class="search-input-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input
+                id="user-search"
+                class="input"
+                type="text"
+                placeholder="Пошук за email або ім'ям..."
+              />
+            </div>
             <select id="user-role-filter" class="select">
               <option value="all">Усі ролі</option>
               <option value="lawyer">Адвокати</option>
               <option value="client">Клієнти</option>
-              <option value="super_admin">Super Admin</option>
+              <option value="admin">Адміністратори</option>
+              <option value="unassigned">Без простору</option>
             </select>
             <select id="user-status-filter" class="select">
               <option value="all">Усі статуси</option>
@@ -115,7 +169,7 @@
                 <tr>
                   <th>Користувач</th>
                   <th>Роль</th>
-                  <th>Воркспейс</th>
+                  <th>Робочий простір</th>
                   <th>Статус інвайту</th>
                   <th>Активність</th>
                   <th style="text-align: right">Дії</th>
@@ -131,11 +185,11 @@
     <!-- CREATE WORKSPACE MODAL -->
     <div id="create-ws-modal" class="modal-backdrop hidden">
       <div class="modal">
-        <h2>Створити воркспейс</h2>
+        <h2>Створити робочий простір</h2>
         <div id="create-ws-error" class="alert alert-error hidden"></div>
         <form id="create-ws-form">
           <div class="field">
-            <label for="ws-title">Назва воркспейсу</label>
+            <label for="ws-title">Назва робочого простору</label>
             <input
               id="ws-title"
               class="input"
@@ -150,7 +204,7 @@
             <button
               type="button"
               id="add-lawyer-row-btn"
-              class="btn btn-secondary btn-sm"
+              class="btn btn-tonal btn-sm"
               style="margin-top: 6px"
             >
               + Додати ще адвоката
@@ -176,10 +230,191 @@
       </div>
     </div>
 
+    <!-- EDIT WORKSPACE MODAL -->
+    <div id="edit-ws-modal" class="modal-backdrop hidden">
+      <div class="modal modal-lg">
+        <div class="modal-header">
+          <h2 id="edit-ws-modal-heading">Редагування робочого простору</h2>
+          <button
+            type="button"
+            id="close-edit-ws-x"
+            class="icon-dots-btn"
+            aria-label="Закрити"
+            title="Закрити"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="edit-ws-error" class="alert alert-error hidden"></div>
+
+        <!-- Rename workspace -->
+        <form id="edit-ws-rename-form">
+          <input type="hidden" id="edit-ws-id" />
+          <div class="field" style="margin-bottom: 0">
+            <label for="edit-ws-title">Назва робочого простору</label>
+            <div class="inline-form-row">
+              <input
+                id="edit-ws-title"
+                class="input"
+                type="text"
+                required
+                placeholder="Назва робочого простору"
+              />
+              <button
+                type="submit"
+                id="submit-edit-ws-rename"
+                class="btn btn-primary"
+                style="white-space: nowrap"
+              >
+                Зберегти назву
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Current members list -->
+        <div class="modal-section">
+          <div class="modal-section-header">
+            <h3 class="modal-section-title">Учасники робочого простору</h3>
+            <span id="edit-ws-members-count" class="badge"></span>
+          </div>
+          <div id="edit-ws-members-list" class="member-list-scroll"></div>
+        </div>
+
+        <!-- Add member to workspace -->
+        <div class="modal-section">
+          <h3 class="modal-section-title">Додати учасника</h3>
+          <div class="mode-tabs" role="tablist">
+            <button
+              type="button"
+              class="tab-btn active"
+              data-add-member-mode="existing"
+            >
+              Існуючий користувач
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              data-add-member-mode="new"
+            >
+              Новий за email
+            </button>
+          </div>
+
+          <form id="edit-ws-add-member-form">
+            <div class="field" style="margin-top: 12px">
+              <label for="edit-ws-member-role">Роль у просторі</label>
+              <select id="edit-ws-member-role" class="select">
+                <option value="lawyer">Адвокат</option>
+                <option value="client">Клієнт</option>
+              </select>
+            </div>
+
+            <div id="edit-ws-mode-existing" class="field">
+              <label for="edit-ws-existing-user">Оберіть користувача</label>
+              <select id="edit-ws-existing-user" class="select"></select>
+            </div>
+
+            <div id="edit-ws-mode-new" class="hidden">
+              <div class="add-member-grid">
+                <div class="field">
+                  <label for="edit-ws-new-email">Email</label>
+                  <input
+                    id="edit-ws-new-email"
+                    class="input"
+                    type="email"
+                    placeholder="user@example.com"
+                  />
+                </div>
+                <div class="field">
+                  <label for="edit-ws-new-name">ПІБ (необов'язково)</label>
+                  <input
+                    id="edit-ws-new-name"
+                    class="input"
+                    type="text"
+                    placeholder="Іваненко Петро"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="submit-edit-ws-add-member"
+              class="btn btn-tonal"
+              style="width: 100%"
+            >
+              + Додати до робочого простору
+            </button>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            id="close-edit-ws"
+            class="btn btn-secondary"
+          >
+            Закрити
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREATE UNASSIGNED USER MODAL -->
+    <div id="create-user-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2>Додати користувача</h2>
+        <p class="muted-text" style="font-size: 13.5px; margin: -6px 0 18px">
+          Користувач буде створений без прив'язки до робочого простору. На його
+          email надійде одноразове посилання для встановлення пароля.
+        </p>
+        <div id="create-user-error" class="alert alert-error hidden"></div>
+        <form id="create-user-form">
+          <div class="field">
+            <label for="create-user-email">Email користувача</label>
+            <input
+              id="create-user-email"
+              class="input"
+              type="email"
+              required
+              placeholder="user@example.com"
+            />
+          </div>
+          <div class="field">
+            <label for="create-user-name">ПІБ (необов'язково)</label>
+            <input
+              id="create-user-name"
+              class="input"
+              type="text"
+              placeholder="Іваненко Петро"
+            />
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              id="cancel-create-user"
+              class="btn btn-secondary"
+            >
+              Скасувати
+            </button>
+            <button
+              type="submit"
+              id="submit-create-user"
+              class="btn btn-primary"
+            >
+              Створити та надіслати посилання
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- ADD LAWYER TO EXISTING WORKSPACE MODAL -->
     <div id="add-lawyer-modal" class="modal-backdrop hidden">
       <div class="modal">
-        <h2 id="add-lawyer-modal-title">Додати адвоката до воркспейсу</h2>
+        <h2 id="add-lawyer-modal-title">Додати адвоката до робочого простору</h2>
         <div id="add-lawyer-error" class="alert alert-error hidden"></div>
         <form id="add-lawyer-form">
           <input type="hidden" id="add-lawyer-ws-id" />
@@ -273,9 +508,9 @@
     <div id="confirm-modal" class="modal-backdrop hidden">
       <div class="modal">
         <h2 id="confirm-modal-title">Підтвердження дії</h2>
-        <p id="confirm-modal-body" style="font-size: 13px; margin: 0 0 14px"></p>
-        <div id="confirm-modal-link-box" class="hidden" style="margin-bottom: 14px">
-          <label style="display:block;font-size:12px;font-weight:500;margin-bottom:6px">Одноразове посилання для відновлення пароля:</label>
+        <p id="confirm-modal-body" style="font-size: 13.5px; margin: 0 0 16px; color: var(--md-on-surface-variant)"></p>
+        <div id="confirm-modal-link-box" class="hidden" style="margin-bottom: 16px">
+          <label style="display:block;font-size:12.5px;font-weight:500;margin-bottom:6px">Одноразове посилання для встановлення пароля:</label>
           <input id="confirm-modal-link-input" class="input" type="text" readonly />
         </div>
         <div id="confirm-modal-error" class="alert alert-error hidden"></div>
@@ -290,7 +525,7 @@
           <button
             type="button"
             id="confirm-modal-ok"
-            class="btn btn-danger"
+            class="btn btn-danger-filled"
           >
             Підтвердити
           </button>
