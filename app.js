@@ -206,6 +206,29 @@ function escapeHtml(str) {
     .replaceAll('"', "&quot;");
 }
 
+async function extractFunctionError(data, error) {
+  if (data?.error) return data.error;
+  if (!error) return null;
+
+  const ctx = error.context;
+  if (ctx && typeof ctx.clone === "function") {
+    try {
+      const json = await ctx.clone().json();
+      if (json?.error) return json.error;
+      if (json?.message) return json.message;
+    } catch {
+      try {
+        const text = await ctx.clone().text();
+        if (text) return text;
+      } catch {
+        // ignore body read errors
+      }
+    }
+  }
+
+  return error.message || "Невідома помилка";
+}
+
 function showAuthError(msg) {
   authError.textContent = msg;
   authError.classList.remove("hidden");
@@ -681,8 +704,9 @@ createWsForm.addEventListener("submit", async (e) => {
   );
   submitCreateWsBtn.disabled = false;
 
-  if (error || data?.error) {
-    createWsError.textContent = data?.error || error.message;
+  const fnError = await extractFunctionError(data, error);
+  if (fnError) {
+    createWsError.textContent = fnError;
     createWsError.classList.remove("hidden");
     return;
   }
@@ -711,8 +735,9 @@ workspacesList.addEventListener("click", async (e) => {
       }
     );
     toggleBtn.disabled = false;
-    if (error || data?.error) {
-      showToast(`Помилка: ${data?.error || error.message}`);
+    const fnError = await extractFunctionError(data, error);
+    if (fnError) {
+      showToast(`Помилка: ${fnError}`);
     } else {
       showToast("Статус воркспейсу оновлено.");
       await loadData();
@@ -751,8 +776,9 @@ workspacesList.addEventListener("click", async (e) => {
             },
           }
         );
-        if (error || data?.error) {
-          return data?.error || error.message;
+        const fnError = await extractFunctionError(data, error);
+        if (fnError) {
+          return fnError;
         }
         showToast(`Воркспейс «${wsTitle}» видалено.`);
         await loadData();
@@ -773,9 +799,10 @@ workspacesList.addEventListener("click", async (e) => {
       },
     });
     resendBtn.disabled = false;
-    if (error || data?.error || !data?.otp_sent) {
+    const fnError = await extractFunctionError(data, error);
+    if (fnError || !data?.otp_sent) {
       showToast(
-        `Не вдалося надіслати OTP: ${data?.otp_error || data?.error || error?.message}`
+        `Не вдалося надіслати OTP: ${data?.otp_error || fnError || "невідома помилка"}`
       );
     } else {
       showToast(`OTP повторно надіслано на ${resendBtn.dataset.resendEmail}`);
@@ -801,8 +828,9 @@ addLawyerForm.addEventListener("submit", async (e) => {
   });
 
   submitAddLawyerBtn.disabled = false;
-  if (error || data?.error) {
-    addLawyerError.textContent = data?.error || error.message;
+  const fnError = await extractFunctionError(data, error);
+  if (fnError) {
+    addLawyerError.textContent = fnError;
     addLawyerError.classList.remove("hidden");
     return;
   }
@@ -843,8 +871,9 @@ usersTableBody.addEventListener("click", async (e) => {
       body: { user_id: userId, action },
     });
     btn.disabled = false;
-    if (error || data?.error) {
-      showToast(`Помилка: ${data?.error || error.message}`);
+    const fnError = await extractFunctionError(data, error);
+    if (fnError) {
+      showToast(`Помилка: ${fnError}`);
       return;
     }
     showToast(
@@ -859,7 +888,7 @@ usersTableBody.addEventListener("click", async (e) => {
   if (action === "delete") {
     openConfirmModal({
       title: `Видалити користувача ${userName}?`,
-      body: `Акаунт ${userEmail}, його профіль, членства та пов'язані дані клієнта будуть остаточно видалені з бази даних і системи авторизації. Цю дію неможливо скасувати.`,
+      body: `Акаунт ${userEmail}, його профіль, членства та пов'язані дані клієнта будуть остаточно видалені з бази даних і системи авторизації. Якщо користувач є єдиним власником воркспейсу, цей воркспейс і всі його дані також будуть видалені. Цю дію неможливо скасувати.`,
       confirmLabel: "Видалити користувача",
       confirmClass: "btn-danger",
       onConfirm: async () => {
@@ -869,8 +898,9 @@ usersTableBody.addEventListener("click", async (e) => {
             body: { user_id: userId, action: "delete" },
           }
         );
-        if (error || data?.error) {
-          return data?.error || error.message;
+        const fnError = await extractFunctionError(data, error);
+        if (fnError) {
+          return fnError;
         }
         showToast(`Користувача ${userEmail} видалено.`);
         await loadData();
@@ -899,8 +929,9 @@ usersTableBody.addEventListener("click", async (e) => {
             },
           }
         );
-        if (error || data?.error) {
-          return data?.error || error.message;
+        const fnError = await extractFunctionError(data, error);
+        if (fnError) {
+          return fnError;
         }
         if (data?.email_sent) {
           showToast(`Посилання для скидання пароля надіслано на ${userEmail}`);
@@ -963,8 +994,9 @@ editUserForm.addEventListener("submit", async (e) => {
   });
   submitEditUserBtn.disabled = false;
 
-  if (error || data?.error) {
-    editUserError.textContent = data?.error || error.message;
+  const fnError = await extractFunctionError(data, error);
+  if (fnError) {
+    editUserError.textContent = fnError;
     editUserError.classList.remove("hidden");
     return;
   }
