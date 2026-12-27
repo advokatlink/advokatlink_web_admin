@@ -17,8 +17,8 @@ This repo contains **frontend files only**. All Supabase Edge Functions, SQL mig
 
 - **Backend root:** `d:\development\Mobile\my-lawyer\backend\supabase\`
   - Edge Functions: `functions/<slug>/index.ts` + `functions/_shared/`
-  - Migrations: `migrations/0001_...sql` .. `0020_...sql`
-- **Production Supabase project:** `mylawyer` (ref: `xqasoxiujqzdfnbmuctl`, URL: `https://xqasoxiujqzdfnbmuctl.supabase.co`).
+  - Migrations: `migrations/0001_...sql` .. `0027_...sql`
+- **Production Supabase project:** `advokatlink` (ref: `srwjjdbsmxumiugslekj`, URL: `https://srwjjdbsmxumiugslekj.supabase.co`).
 - **Supabase CLI (run from `d:\development\Mobile\my-lawyer\backend`):**
   ```powershell
   npx supabase functions list
